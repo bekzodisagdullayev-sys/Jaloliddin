@@ -1,0 +1,1146 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakura — Authentic Japanese Sushi</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1a0a06;
+    --cream: #f5f0e8;
+    --sakura: #e8536a;
+    --blush: #f2c4ce;
+    --gold: #c9a96e;
+    --moss: #3d4a2e;
+    --paper: #faf7f2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--sakura);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--sakura);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease-out, width 0.3s, height 0.3s;
+    opacity: 0.6;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000; opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.8rem 4rem;
+    z-index: 100;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--sakura); }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.3s;
+  }
+  nav ul a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--sakura);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.3s ease;
+  }
+  nav ul a:hover { color: var(--sakura); }
+  nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--sakura);
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px;
+    background: var(--sakura); display: block;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--ink);
+    animation: fadeUp 1s 0.15s ease both;
+  }
+  .hero-title .accent { color: var(--sakura); }
+  .hero-title .kanji {
+    font-size: 0.5em;
+    color: var(--gold);
+    display: block;
+    margin-top: 0.3em;
+    letter-spacing: 0.3em;
+  }
+
+  .hero-desc {
+    margin-top: 2.5rem;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5a3d35;
+    max-width: 380px;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex; gap: 1.5rem; align-items: center;
+    animation: fadeUp 1s 0.45s ease both;
+  }
+  .btn-primary {
+    background: var(--sakura);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 8px 0 var(--ink);
+  }
+  .btn-ghost {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+  .btn-ghost:hover { gap: 1rem; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-img-wrap {
+    position: absolute; inset: 0;
+    animation: imgReveal 1.2s 0.2s ease both;
+  }
+  .hero-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+  }
+  .hero-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--paper) 0%, transparent 40%);
+  }
+
+  .hero-badge {
+    position: absolute; bottom: 3rem; right: 3rem;
+    width: 120px; height: 120px;
+    background: var(--ink);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--cream);
+    animation: rotate 15s linear infinite;
+    z-index: 3;
+  }
+  .hero-badge-inner {
+    text-align: center;
+    animation: rotateReverse 15s linear infinite;
+  }
+  .hero-badge-inner span:first-child {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2rem; display: block;
+    color: var(--sakura);
+  }
+  .hero-badge-inner span:last-child {
+    font-size: 0.55rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--ink);
+    padding: 1rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cream);
+    padding: 0 2rem;
+    opacity: 0.7;
+  }
+  .marquee-item.accent { color: var(--sakura); opacity: 1; }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    position: relative;
+  }
+  .about-visual {
+    position: relative; overflow: hidden;
+    background: var(--ink);
+  }
+  .about-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    mix-blend-mode: luminosity;
+  }
+  .about-visual-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 60%, var(--paper));
+  }
+  .jp-text-vert {
+    position: absolute; top: 50%; left: 2rem;
+    transform: translateY(-50%);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 3.5rem;
+    color: var(--sakura);
+    opacity: 0.2;
+    writing-mode: vertical-rl;
+    letter-spacing: 0.3em;
+  }
+
+  .about-content {
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 6rem 5rem 6rem 4rem;
+  }
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--gold); opacity: 0.4;
+  }
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em {
+    font-style: italic; color: var(--sakura);
+  }
+  .section-body {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: #5a3d35;
+    max-width: 460px;
+    margin-bottom: 3rem;
+  }
+  .stats-row {
+    display: flex; gap: 3rem;
+    border-top: 1px solid rgba(26,10,6,0.1);
+    padding-top: 2rem;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+  .stat-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--sakura); }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* MENU */
+  #menu {
+    background: var(--ink);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #menu::before {
+    content: '桜';
+    position: absolute;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 40vw;
+    color: rgba(255,255,255,0.02);
+    right: -5vw; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .menu-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .menu-header .section-title { color: var(--cream); margin: 0; }
+  .menu-header .section-title em { color: var(--blush); }
+  .menu-header .section-label { color: var(--gold); }
+  .menu-header .section-label::after { background: var(--gold); }
+
+  .menu-tabs {
+    display: flex; gap: 0.5rem;
+  }
+  .tab-btn {
+    padding: 0.6rem 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(7, 125, 198, 0.2);
+    color: rgba(245,240,232,0.5);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--sakura);
+    border-color: var(--sakura);
+    color: white;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(255,255,255,0.05);
+  }
+  .menu-item {
+    background: #1a0a06;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    display: none;
+  }
+  .menu-item.visible { display: block; }
+  .menu-item:hover { transform: translateY(-4px); }
+  .menu-item::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--sakura);
+    transition: height 0.4s ease;
+  }
+  .menu-item:hover::before { height: 100%; }
+  .item-img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    filter: saturate(0.8);
+    transition: filter 0.3s;
+  }
+  .menu-item:hover .item-img { filter: saturate(1); }
+  .item-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .item-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+  }
+  .item-desc {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .item-footer {
+    display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .item-price {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.4rem;
+    color: var(--blush);
+  }
+  .item-btn {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(245,240,232,0.2);
+    background: transparent;
+    color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+  }
+  .item-btn:hover {
+    background: var(--sakura);
+    border-color: var(--sakura);
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .exp-content .section-body { max-width: 400px; }
+  .exp-features { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .feature {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(26,10,6,0.08);
+  }
+  .feature:last-child { border: none; }
+  .feature-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    background: var(--blush);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .feature-text h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .feature-text p {
+    font-size: 0.8rem;
+    color: #5a3d35;
+    line-height: 1.7;
+  }
+
+  .exp-visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 8px;
+    aspect-ratio: 1;
+  }
+  .exp-img {
+    overflow: hidden;
+    position: relative;
+  }
+  .exp-img:first-child {
+    grid-row: 1 / 3;
+  }
+  .exp-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: saturate(0.8);
+  }
+  .exp-img:hover img {
+    transform: scale(1.05);
+    filter: saturate(1);
+  }
+  .exp-img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1rem 0.8rem;
+    background: linear-gradient(to top, rgba(26,10,6,0.8), transparent);
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+  }
+
+  /* RESERVATION */
+  #reservation {
+    background: linear-gradient(135deg, var(--sakura), #b8304a);
+    padding: 7rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #reservation::before {
+    content: '桜';
+    position: absolute;
+    font-family: 'Shippori Mincho', serif;
+    font-size: 60vw;
+    color: rgba(255,255,255,0.05);
+    left: -10vw; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .reservation-inner {
+    max-width: 700px; margin: 0 auto;
+    text-align: center; position: relative;
+  }
+  .reservation-inner .section-label {
+    justify-content: center; color: rgba(255,255,255,0.6);
+  }
+  .reservation-inner .section-label::after,
+  .reservation-inner .section-label::before {
+    content: ''; display: block; flex: none;
+    width: 40px; height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+  .reservation-inner .section-title { color: white; text-align: center; }
+  .reservation-inner .section-title em { color: rgba(255,255,255,0.7); }
+  .res-sub {
+    color: rgba(255,255,255,0.75);
+    margin: 1rem 0 3rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .res-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(255,255,255,0.2);
+    margin-bottom: 1px;
+  }
+  .res-form input, .res-form select {
+    padding: 1.2rem 1.5rem;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    outline: none;
+    transition: background 0.3s;
+    width: 100%;
+  }
+  .res-form input::placeholder { color: rgba(255,255,255,0.5); }
+  .res-form select { color: rgba(255,255,255,0.7); }
+  .res-form select option { background: var(--sakura); }
+  .res-form input:focus, .res-form select:focus {
+    background: rgba(255,255,255,0.2);
+  }
+  .res-submit {
+    width: 100%;
+    padding: 1.3rem;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.3s, letter-spacing 0.3s;
+    margin-top: 1px;
+  }
+  .res-submit:hover {
+    background: #000;
+    letter-spacing: 0.45em;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 4rem 4rem 2rem;
+    color: var(--cream);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 2rem;
+  }
+  .footer-brand .nav-logo {
+    font-size: 2rem; display: block; margin-bottom: 1rem;
+    color: var(--cream);
+  }
+  .footer-brand p {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+  .footer-col h5 {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(245,240,232,0.5);
+    font-size: 0.85rem;
+    transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--blush); }
+  .footer-bottom {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.1em;
+  }
+  .social-links { display: flex; gap: 1.2rem; }
+  .social-links a {
+    color: rgba(245,240,232,0.3);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .social-links a:hover { color: var(--sakura); }
+
+  /* FLOATING PETALS */
+  .petal {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--blush);
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    animation: petalFall linear forwards;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes imgReveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0% 0 0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rotateReverse {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes petalFall {
+    0% { opacity: 0.8; transform: translateY(-20px) rotate(0deg) scale(1); }
+    100% { opacity: 0; transform: translateY(100px) rotate(180deg) scale(0.5); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    nav ul { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 7rem 2rem 4rem; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; }
+    .about-content { padding: 4rem 2rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    #menu { padding: 5rem 2rem; }
+    .exp-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    #reservation { padding: 5rem 2rem; }
+    .res-form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SAKURA<span>寿司</span></a>
+  <ul>
+    <li><a href="#about">Haqidamiz</a></li>
+    <li><a href="#menu">Menyu</a></li>
+    <li><a href="#experience">Tajriba</a></li>
+    <li><a href="#reservation">Bron qilish</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Toshkent — 2018 yildan beri</p>
+    <h1 class="hero-title">
+      <span class="accent">Sakura</span><br>
+      Sushi<br>
+      Oshxonasi
+      <span class="kanji">桜 寿 司</span>
+    </h1>
+    <p class="hero-desc">Yaponiyaning an'anaviy ta'mi bilan zamonaviy sushining uyg'unligi. Har bir taom — san'at asari.</p>
+    <div class="hero-cta">
+      <a href="#menu" class="btn-primary">Menyuni ko'rish</a>
+      <a href="#reservation" class="btn-ghost">Stol bron qilish →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=900&q=80" alt="Sushi">
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <span>★</span>
+        <span>Premium Sushi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span class="marquee-item">Nigiri</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Maki Roll</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Sashimi</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Temaki</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Uramaki</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Donburi</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Ramen</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Edamame</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Nigiri</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Maki Roll</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Sashimi</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Temaki</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Uramaki</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Donburi</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Ramen</span>
+    <span class="marquee-item accent">✦</span>
+    <span class="marquee-item">Edamame</span>
+    <span class="marquee-item accent">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <img src="https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=800&q=80" alt="Chef">
+    <div class="about-visual-overlay"></div>
+    <div class="jp-text-vert">職人</div>
+  </div>
+  <div class="about-content">
+    <p class="section-label reveal">Bizning hikoyamiz</p>
+    <h2 class="section-title reveal">San'at sifatida<br><em>Yapon oshxonasi</em></h2>
+    <p class="section-body reveal">
+      Biz har bir taomni bir parcha san'at sifatida tayyorlaymiz. Yaponiyadan keltirilgan yangi ingredientlar, 
+      an'anaviy usullar va zamonaviy kreativlik bizning asosimizdir. Har bir bijjak zavq baxsh etishi uchun 
+      oshpazlarimiz sevgi bilan ishlaydi.
+    </p>
+    <div class="stats-row reveal">
+      <div class="stat">
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Yil tajriba</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50<span>+</span></div>
+        <div class="stat-label">Taom turi</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12<span>k</span></div>
+        <div class="stat-label">Mamnun mehmon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <p class="section-label">Bizning menyu</p>
+      <h2 class="section-title">Eng <em>mazali</em><br>taomlarimiz</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all')">Barchasi</button>
+      <button class="tab-btn" onclick="filterMenu('roll')">Rolllar</button>
+      <button class="tab-btn" onclick="filterMenu('sashimi')">Sashimi</button>
+      <button class="tab-btn" onclick="filterMenu('special')">Maxsus</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-item visible" data-cat="roll">
+      <img class="item-img" src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=600&q=80" alt="Dragon Roll">
+      <p class="item-tag">Premium Roll</p>
+      <h3 class="item-name">Dragon Roll</h3>
+      <p class="item-desc">Avokado, krevetka tempura, krem pishloq va unagi souces bilan</p>
+      <div class="item-footer">
+        <span class="item-price">85,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+    <div class="menu-item visible" data-cat="sashimi">
+      <img class="item-img" src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=600&q=80" alt="Sashimi">
+      <p class="item-tag">Klassik</p>
+      <h3 class="item-name">Salmon Sashimi</h3>
+      <p class="item-desc">Norvegiyadagi yangi losos, wasabi va zanjabil bilan</p>
+      <div class="item-footer">
+        <span class="item-price">72,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+    <div class="menu-item visible" data-cat="special">
+      <img class="item-img" src="https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=600&q=80" alt="Ramen">
+      <p class="item-tag">Chef's Special</p>
+      <h3 class="item-name">Tonkotsu Ramen</h3>
+      <p class="item-desc">Cho'chqa go'shti asosidagi sho'rva, qaynatilgan tuxum va nori bilan</p>
+      <div class="item-footer">
+        <span class="item-price">68,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+    <div class="menu-item visible" data-cat="roll">
+      <img class="item-img" src="https://images.unsplash.com/photo-1617196035303-5be86d7bbbbd?w=600&q=80" alt="Rainbow Roll">
+      <p class="item-tag">Signature Roll</p>
+      <h3 class="item-name">Rainbow Roll</h3>
+      <p class="item-desc">Tuna, salmon, avokado va krab go'shti bilan bezatilgan</p>
+      <div class="item-footer">
+        <span class="item-price">95,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+    <div class="menu-item visible" data-cat="sashimi">
+      <img class="item-img" src="https://images.unsplash.com/photo-1562802378-063ec186a863?w=600&q=80" alt="Tuna Nigiri">
+      <p class="item-tag">Nigiri</p>
+      <h3 class="item-name">Tuna Nigiri</h3>
+      <p class="item-desc">Yangi tuna va yapon pishloq guruchi, soy sousi bilan</p>
+      <div class="item-footer">
+        <span class="item-price">45,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+    <div class="menu-item visible" data-cat="special">
+      <img class="item-img" src="https://images.unsplash.com/photo-1553621042-f6e147245754?w=600&q=80" alt="Mochi">
+      <p class="item-tag">Shirinlik</p>
+      <h3 class="item-name">Mochi Tarozu</h3>
+      <p class="item-desc">An'anaviy yapona guruch qoqimi, mango va matcha ta'mida</p>
+      <div class="item-footer">
+        <span class="item-price">35,000 so'm</span>
+        <button class="item-btn">+</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-grid">
+    <div class="exp-content reveal">
+      <p class="section-label">Nima uchun biz?</p>
+      <h2 class="section-title">Unutilmas<br><em>tajriba</em></h2>
+      <p class="section-body">Bizning restoranisizda faqat taom emas, yapon madaniyati bilan to'liq tanishasiz. Har bir detalda e'tibor, har bir taomda mehr.</p>
+      <div class="exp-features">
+        <div class="feature">
+          <div class="feature-icon">🐟</div>
+          <div class="feature-text">
+            <h4>Yangi ingredientlar</h4>
+            <p>Har kuni tong otmasdan yangi baliqlar yetkazib beriladi</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">👨‍🍳</div>
+          <div class="feature-text">
+            <h4>Professional oshpazlar</h4>
+            <p>Yaponiyada o'qib kelgan oshpazlarning mahorati</p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🌸</div>
+          <div class="feature-text">
+            <h4>Yapon muhiti</h4>
+            <p>Tokio ko'chalari ilhomida yaratilgan ichki dizayn</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="exp-visual reveal">
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=500&q=80" alt="Restaurant">
+        <div class="exp-img-label">Interior</div>
+      </div>
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&q=80" alt="Chef">
+        <div class="exp-img-label">Oshpaz</div>
+      </div>
+      <div class="exp-img">
+        <img src="https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=400&q=80" alt="Sake">
+        <div class="exp-img-label">Ichimliklar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="reservation-inner">
+    <p class="section-label reveal">Stol bron qilish</p>
+    <h2 class="section-title reveal">Sizni <em>kutib qolamiz</em></h2>
+    <p class="res-sub reveal">Yoqimli kechqurun uchun o'rningizni oldindan band qiling</p>
+
+    <div class="res-form reveal">
+      <input type="text" placeholder="Ismingiz">
+      <input type="tel" placeholder="Telefon raqamingiz">
+      <input type="date">
+      <select>
+        <option value="">Vaqtni tanlang</option>
+        <option>12:00 — Tushlik</option>
+        <option>14:00 — Tushlik</option>
+        <option>18:00 — Kechki ovqat</option>
+        <option>19:00 — Kechki ovqat</option>
+        <option>20:00 — Kechki ovqat</option>
+        <option>21:00 — Kechki ovqat</option>
+      </select>
+    </div>
+    <button class="res-submit reveal" onclick="handleReservation()">Bron qilish →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">SAKURA<span style="color:var(--sakura)">寿司</span></a>
+      <p>Yaponiyaning eng nozik ta'mlarini Toshkentga olib kelamiz. Har bir taom — yangi kashfiyot.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Navigatsiya</h5>
+      <ul>
+        <li><a href="#about">Haqida</a></li>
+        <li><a href="#menu">Menyu</a></li>
+        <li><a href="#experience">Tajriba</a></li>
+        <li><a href="#reservation">Bron qilish</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Ish vaqti</h5>
+      <ul>
+        <li><a href="#">Du–Ju: 11:00–22:00</a></li>
+        <li><a href="#">Sha–Ya: 11:00–23:00</a></li>
+        <li><a href="#">Dam olish kuni: Yakshanba</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Manzil</h5>
+      <ul>
+        <li><a href="#">Toshkent sh.,</a></li>
+        <li><a href="#">Chilonzor ko'chasi 42</a></li>
+        <li><a href="#">+998 71 123 45 67</a></li>
+        <li><a href="#">info@sakura.uz</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Sakura 寿司 — Barcha huquqlar himoyalangan</span>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Telegram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px'; cursor.style.height = '20px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px'; cursor.style.height = '12px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Menu filter
+  function filterMenu(cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.classList.add('visible');
+      } else {
+        item.classList.remove('visible');
+      }
+    });
+  }
+
+  // Petals on click
+  document.addEventListener('click', e => {
+    for (let i = 0; i < 5; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.cssText = `
+        left: ${e.clientX + (Math.random()-0.5)*40}px;
+        top: ${e.clientY}px;
+        animation-duration: ${0.8 + Math.random()*0.6}s;
+        transform: rotate(${Math.random()*360}deg);
+        width: ${5 + Math.random()*6}px;
+        height: ${5 + Math.random()*6}px;
+        background: ${Math.random() > 0.5 ? 'var(--blush)' : 'var(--sakura)'};
+      `;
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 1400);
+    }
+  });
+
+  // Reservation
+  function handleReservation() {
+    const btn = document.querySelector('.res-submit');
+    btn.textContent = '✓ Muvaffaqiyatli bron qilindi!';
+    btn.style.background = 'var(--moss)';
+    setTimeout(() => {
+      btn.textContent = 'Bron qilish →';
+      btn.style.background = 'var(--ink)';
+    }, 3000);
+  }
+</script>
+</body>
+</html>
